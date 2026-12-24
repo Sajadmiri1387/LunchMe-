@@ -69,6 +69,31 @@ html,body{background:#101311;color:#f2f1e9}
 @media(max-width:520px){.quiz-card{background:#1b201c}.invite-copy{background:#1b201c}}
 @media(prefers-reduced-motion:reduce){.plate span{animation:none!important}}
 
+
+/* Full-screen celebration */
+.celebration-screen{position:relative;justify-content:center;align-items:center;overflow:hidden;isolation:isolate;min-height:calc(100vh - 145px);background:radial-gradient(ellipse at 50% 42%,#263d2d 0%,#17231b 48%,#101511 100%);border-radius:28px;padding:35px 18px!important}
+.celebration-screen:before,.celebration-screen:after{content:"";position:absolute;border:1px solid #c8ef9b20;border-radius:50%;width:min(78vw,650px);aspect-ratio:1;z-index:-1;animation:orbitGlow 13s linear infinite}
+.celebration-screen:after{width:min(95vw,850px);animation-duration:19s;animation-direction:reverse;border-color:#ff9b8120}
+.celebration-card{position:relative;width:min(680px,100%);text-align:center;padding:clamp(28px,6vw,58px) clamp(20px,6vw,58px);border:1px solid #d5f1c52c;border-radius:30px;background:linear-gradient(145deg,#26372cdd,#19251deF);box-shadow:0 30px 100px #0007,inset 0 1px #ffffff18;backdrop-filter:blur(12px);animation:celebrateCard .8s cubic-bezier(.16,1,.3,1) both}
+.celebration-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #c5e99a40;border-radius:99px;color:#d4efa9;font-size:10px;font-weight:900;letter-spacing:1.6px;animation:softPulse 2.4s ease-in-out infinite}
+.celebration-crown{font-size:clamp(62px,12vw,94px);line-height:1.5;margin:12px 0 2px;filter:drop-shadow(0 10px 24px #f4c95c35);animation:crownBounce 2.2s ease-in-out infinite}
+.celebration-title{font-size:clamp(35px,6vw,57px);line-height:1.5;letter-spacing:-1.8px;font-weight:1000;color:#f5f8ee;margin:0 0 12px;text-shadow:0 5px 25px #a5d97925}
+.celebration-title span{color:#c7ec91}
+.celebration-copy{max-width:490px;margin:0 auto;color:#d1ddcf;font-size:clamp(13px,2vw,15px);line-height:2.5}
+.celebration-note{margin:24px auto 0;max-width:480px;padding:17px 19px;border:1px solid #bde68b35;border-radius:16px;background:#b9e88912;color:#e4f2d8;font-size:13px;line-height:2.3}
+.celebration-note strong{color:#d5f5a8}
+.celebration-sign{display:block;margin-top:22px;color:#f7b7a4;font-size:14px;font-weight:900}
+.celebration-bottom{margin-top:24px;color:#aab9a8;font-size:10px;letter-spacing:.5px}
+.celebration-float{position:absolute;z-index:-1;font-size:clamp(22px,4vw,38px);filter:drop-shadow(0 8px 15px #0005);animation:floatAround var(--dur,5s) ease-in-out infinite;animation-delay:var(--delay,0s);left:var(--x);top:var(--y);pointer-events:none}
+.celebration-confetti{position:absolute;z-index:3;top:-18px;left:var(--left);width:var(--size);height:calc(var(--size)*1.65);border-radius:3px;background:var(--color);opacity:0;pointer-events:none;animation:confettiFall var(--duration) cubic-bezier(.2,.7,.4,1) var(--delay) forwards}
+@keyframes celebrateCard{0%{opacity:0;transform:translateY(35px) scale(.88)}65%{transform:translateY(-7px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes crownBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 #c6ed9630}50%{box-shadow:0 0 0 9px #c6ed9600}}
+@keyframes orbitGlow{to{transform:rotate(360deg) scale(1.04)}}
+@keyframes floatAround{0%,100%{transform:translate3d(0,0,0) rotate(-9deg)}50%{transform:translate3d(12px,-24px,0) rotate(12deg)}}
+@keyframes confettiFall{0%{opacity:0;transform:translate3d(0,-10vh,0) rotate(0)}8%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(var(--spin))}}
+@media(max-width:520px){.celebration-screen{min-height:calc(100vh - 115px);padding:22px 10px!important;border-radius:20px}.celebration-card{border-radius:23px;padding:30px 19px}.celebration-crown{margin:8px 0}.celebration-note{margin-top:18px;padding:14px}.celebration-bottom{line-height:2}}
+@media(prefers-reduced-motion:reduce){.celebration-screen:before,.celebration-screen:after,.celebration-card,.celebration-kicker,.celebration-crown,.celebration-float,.celebration-confetti{animation:none!important}.celebration-confetti{display:none}}
 </style>
 </head>
 <body>
@@ -99,6 +124,10 @@ html,body{background:#101311;color:#f2f1e9}
  <div class="invite-actions"><button class="accept" id="acceptButton" type="button">قبوله! ناهارم با تو ❤️</button><button class="decline" id="declineButton" type="button">هنوز فکر می‌کنم 🤔</button></div><div class="no-response" id="noResponse" aria-live="polite"><span class="response-emoji" id="responseEmoji">🥺</span><span id="responseText"></span></div><div class="after-note">یه ناهار خوشمزه، مهمون من؛ نوش جانت!</div><div class="success" id="successMessage" aria-live="polite"><span class="success-sparkles" aria-hidden="true">✨ 🎉 ✨</span><strong>یوهووو! چه خبر قشنگی! 🥳💚</strong><p>پس قرار شد امروز یه ناهار خوشمزه مهمون من باشی!</p><p>هر چیزی که دلت می‌خواد با خیال راحت برای خودت سفارش بده؛ انتخابش با تو، حسابش با من. 😊</p><span class="success-signoff">امیدوارم با هر لقمه‌اش لبخند بزنی؛ نوش جونت! ❤️</span></div>
  </div>
 </div></section>
+<section class="screen celebration-screen" id="celebrationScreen" aria-live="polite">
+ <span class="celebration-float" style="--x:9%;--y:18%;--dur:5.2s;--delay:-1s">💚</span><span class="celebration-float" style="--x:83%;--y:15%;--dur:4.7s;--delay:-2s">✨</span><span class="celebration-float" style="--x:7%;--y:72%;--dur:5.8s;--delay:-3s">💖</span><span class="celebration-float" style="--x:88%;--y:70%;--dur:4.9s;--delay:-1.5s">🎈</span><span class="celebration-float" style="--x:23%;--y:86%;--dur:6s;--delay:-2.5s">🌟</span><span class="celebration-float" style="--x:75%;--y:87%;--dur:5.5s;--delay:-.5s">💕</span>
+ <div class="celebration-card"><div class="celebration-kicker">✦ LUNCHME · HAPPY MOMENT ✦</div><div class="celebration-crown" aria-hidden="true">🥳</div><h1 class="celebration-title">یوهووو! <span>قبول کردی!</span></h1><p class="celebration-copy">وای که چه خبر قشنگی! 💚<br>پس امروز قراره یه ناهار خوشمزه مهمون من باشی.</p><div class="celebration-note">هر چیزی که دلت می‌خواد با خیال راحت برای خودت سفارش بده؛<br><strong>انتخابش با تو، حسابش با من.</strong> 😊</div><span class="celebration-sign">امیدوارم امروزت پر از لبخند باشه! ❤️</span><div class="celebration-bottom">یه ناهار خوشمزه، با کلی عشق و حال خوب ✨</div></div>
+</section>
 <footer class="footer">A LITTLE KINDNESS, SERVED FRESH · LunchMe © 2026</footer>
 </div>
 <script>
@@ -113,7 +142,8 @@ function renderQuestion(){const q=questions[current];chosen=-1;$('questionNumber
 function revealEnvelope(){showScreen('envelopeScreen');}
 $('nextQuestion').addEventListener('click',()=>{if(chosen<0)return;if(current<2){current++;renderQuestion();}else revealEnvelope();});$('skipQuiz').addEventListener('click',revealEnvelope);
 const envelope=$('envelope');function openEnvelope(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');setTimeout(()=>showScreen('inviteScreen'),1350);}envelope.addEventListener('click',openEnvelope);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
-$('acceptButton').addEventListener('click',()=>{$('successMessage').classList.add('show');$('acceptButton').textContent='قبول شد! نوش جانت ❤️';$('acceptButton').disabled=true;$('declineButton').disabled=true;$('declineButton').style.opacity='.45';});
+$('acceptButton').addEventListener('click',()=>{if($('acceptButton').disabled)return;$('acceptButton').disabled=true;$('declineButton').disabled=true;$('declineButton').style.opacity='.45';showScreen('celebrationScreen');launchCelebration();});
+function launchCelebration(){const screen=$('celebrationScreen');if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const colors=['#c7ec91','#ff9b83','#f6d36b','#f4f4e8','#a7d9c0','#e8a9d1'];for(let i=0;i<64;i++){const bit=document.createElement('i');bit.className='celebration-confetti';bit.style.setProperty('--left',Math.random()*100+'%');bit.style.setProperty('--size',(5+Math.random()*7)+'px');bit.style.setProperty('--color',colors[i%colors.length]);bit.style.setProperty('--duration',(3.4+Math.random()*3.2)+'s');bit.style.setProperty('--delay',(Math.random()*1.7)+'s');bit.style.setProperty('--drift',(Math.random()*220-110)+'px');bit.style.setProperty('--spin',(Math.random()*900+360)+'deg');screen.appendChild(bit);setTimeout(()=>bit.remove(),8500);}}
 const playfulReplies=[
 ['🥺','یه ناهار مهمون من، یه لبخند از تو؛ معامله‌ی قشنگیه، نه؟'],['🍰','قول می‌دم انتخاب دسر هم کاملاً با خودت باشه!'],['🧑‍🍳','آشپزخونه آماده‌ست؛ فقط مونده تو غذای دلخواهت رو انتخاب کنی!'],['💚','این پیشنهاد با کلی ذوق آماده شده؛ هر وقت خواستی قبولش کن.'],['🍕','پیتزاها می‌گن شاید امروز روز خوش‌شانسی تو باشه!'],['😄','فکر کنم دکمه قبول داره از دور برات دست تکون می‌ده!'],['🎁','یه هدیه کوچولوی خوشمزه منتظرته؛ بدون هیچ انتخاب اجباری!'],['☀️','تو فقط غذای موردعلاقه‌ات رو سفارش بده؛ حسابش با من.'],['🐣','یه فرصت کوچولو به این پیشنهاد خوشمزه می‌دی؟'],['🍓','توت‌فرنگی‌ها هم با این دعوت موافقن!'],['🍟','سیب‌زمینی سرخ‌کرده می‌گه: من جایزه‌ی قبول کردن نیستم، ولی خوشمزه‌ام!'],['🥑','انتخاب با توئه؛ من فقط می‌خوام ناهارت مهمون من باشه.'],['🍜','یه کاسه غذای خوشمزه می‌تونه روزتو بسازه!'],['🧁','این دعوت‌نامه با خامه و کمی محبت تزئین شده.'],['🍉','ناهار مهمون من همیشه می‌چسبه!'],['🥨','اگه هنوز دودلی، اشکالی نداره؛ عجله‌ای نیست.'],['🍔','هر غذایی دوست داری؛ انتخاب کاملاً با خودته.'],['🍝','یه ناهار خوشمزه، بدون دردسر پرداخت؛ چطوره؟'],['🫶','من پیشنهاد رو دادم، انتخاب کاملاً دست خودته.'],['🍪','این یکی رو به حساب یه دعوت دوستانه و خوشمزه بذار.'],['🥤','نوشیدنی کنار غذا هم با من؛ البته اگه خودت خواستی!'],['🌮','شاید وقتشه به شکمت یه خبر خوب بدی!'],['🍱','هرچی هوس کردی، همون؛ من فقط مهمونت می‌کنم.'],['🍩','یه دونات خیالی هم برای شیرین شدن تصمیم‌گیری!'],['✨','اگه این پیشنهاد به دلت نشست، دکمه قبول منتظرته.'],['🍲','فقط تصور کن ناهار دلخواهت رسیده و لازم نیست نگران حسابش باشی.'],['💌','این پاکت فقط برای خوشحال کردنت بود؛ جوابش هرچی باشه محترمه.'],['🥗','غذای سبک؟ غذای مفصل؟ هر انتخابی بکنی، مهمون منی.'],['🍮','شاید یه «قبوله» کوچولو، شروع یه ناهار خوشمزه باشه!'],['🌿','هر وقت آماده بودی، دعوت من سر جاشه.'],['🧡','اگه دوست داری قبول کن؛ اگه نه هم کاملاً قابل احترامه.'],['🍓','یه ناهار مهمون من می‌تونه برنامه‌ی خوشمزه‌ی امروزت باشه!'],['🥐','فقط اگه خودت بخوای، ناهارت با منه.'],['🎈','این همه پیام برای اینه که لبخند بیاد روی لبت؛ تصمیم با خودته!'],['🍕','آخرین پیشنهاد سرآشپز: غذای دلخواهت، مهمون من!']
 ];
