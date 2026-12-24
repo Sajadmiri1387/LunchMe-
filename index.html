@@ -142,6 +142,15 @@ button{font-family:inherit}
 .invite-actions .accept{margin-top:0}
 .decline{border:1px solid #d9ded3;background:transparent;color:#738174;border-radius:12px;padding:0 20px;min-width:94px;font-size:12px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .decline:hover{background:#f0eee6;border-color:#c5cdbf;transform:translateY(-2px)}
+.decline.is-hiding{opacity:0;transform:scale(.12) rotate(25deg);pointer-events:none;transition:opacity .28s,transform .28s}
+.decline.is-hidden{display:none}
+.decline-return{display:none;margin:12px auto 0;border:0;background:transparent;color:#899287;text-decoration:underline;text-underline-offset:4px;font:inherit;font-size:10px;cursor:pointer}
+.decline-return.show{display:block}
+.food-recommendation{margin:18px 0 0;padding:15px 16px;background:#fff9ed;border:1px solid #f0dfc7;border-radius:12px;display:flex;gap:12px;align-items:flex-start}
+.food-recommendation .food-emoji{font-size:27px;line-height:1.4}
+.food-recommendation strong{display:block;color:#805333;font-size:12px;margin-bottom:4px}
+.food-recommendation p{margin:0;color:#7e766a;font-size:11px;line-height:2}
+
 .decline:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .no-response{display:none;margin-top:13px;padding:13px 15px;border-radius:10px;background:#fff2e9;border:1px solid #f1d8c8;color:#8b573b;text-align:center;font-size:12px;line-height:2}
 .no-response.show{display:block;animation:messageIn .28s ease both}
@@ -224,10 +233,15 @@ button{font-family:inherit}
    <p class="invite-lead">امروز می‌خوام ناهارت رو مهمونت کنم. هر چیزی که خودت دوست داری سفارش بده؛ انتخابش کاملاً با خودته.</p>
    <div class="invite-highlight">تو فقط سفارش بده، هزینه‌ش رو من حساب می‌کنم. همین‌قدر ساده! 🌿</div>
    <p class="invite-detail">نه لازم به قرار گذاشتنه، نه انتخاب از منوی این صفحه؛ فقط ناهار خودت رو سفارش بده و بهم خبر بده تا پرداختش کنم.</p>
+   <div class="food-recommendation" id="foodRecommendation" aria-live="polite">
+    <span class="food-emoji" id="recommendationEmoji">🍽️</span>
+    <div><strong>یه پیشنهاد خوشمزه برای تو</strong><p id="recommendationText">با توجه به سلیقه‌ات، یه غذای خوشمزه انتخاب می‌کنیم؛ البته انتخاب نهایی کاملاً با خودته.</p></div>
+   </div>
    <div class="invite-actions">
     <button class="accept" id="acceptButton" type="button">قبوله! ناهارم با تو ❤️</button>
     <button class="decline" id="declineButton" type="button">هنوز فکر می‌کنم 🤔</button>
    </div>
+   <button class="decline-return" id="declineReturn" type="button">اگر نمی‌خوای، اینجا بزن تا دعوت رو رد کنی</button>
    <div class="no-response" id="noResponse" aria-live="polite"><span class="response-emoji" id="responseEmoji">🥺</span><span id="responseText"></span></div>
    <div class="after-note">یه ناهار خوشمزه، مهمون من؛ نوش جانت!</div>
    <div class="success" id="successMessage" aria-live="polite"><strong>پس قرارمون شد! 🥳</strong>هر وقت سفارشت رو ثبت کردی، فقط بهم خبر بده تا هزینه‌ش رو پرداخت کنم. نوش جانت! ❤️</div>
@@ -244,6 +258,7 @@ const questions=[
  {title:'الان چقدر گرسنه‌ای؟',sub:'آخرین سؤال! ببینیم وقت یه ناهار مفصل رسیده یا نه 😄',answers:[['🍽️','خیلی گرسنه‌ام!'],['🍓','یه چیز سبک هم کافیه']]}
 ];
 let current=0,chosen=-1;
+const selectedAnswers=[null,null,null];
 const $=id=>document.getElementById(id);
 const persianDigits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 function renderQuestion(){
@@ -266,8 +281,34 @@ function renderQuestion(){
 }
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function revealEnvelope(){showScreen('envelopeScreen');}
-$('nextQuestion').addEventListener('click',()=>{if(chosen<0)return;if(current<2){current++;renderQuestion();}else revealEnvelope();});
-$('skipQuiz').addEventListener('click',revealEnvelope);
+$('nextQuestion').addEventListener('click',()=>{if(chosen<0)return;selectedAnswers[current]=chosen;if(current<2){current++;renderQuestion();}else revealEnvelope();});
+$('skipQuiz').addEventListener('click',()=>{selectedAnswers.fill(null);revealEnvelope();});
+function updateFoodRecommendation(){
+ const [meal,flavour,hunger]=selectedAnswers;
+ const el=$('recommendationText'),emoji=$('recommendationEmoji');
+ let item;
+ if(meal===null||flavour===null||hunger===null){
+  item=['🍽️','پیشنهاد ویژه امروز: یه غذای خونگی خوش‌عطر یا مرغ گریل‌شده با دورچین تازه؛ هر چیزی که خودت هوس کردی!'];
+ } else if(meal===0&&flavour===0&&hunger===0){
+  item=['🍗','جوجه یا کباب تند و پرادویه با برنج؛ یه ناهار حسابی و جانانه!'];
+ } else if(meal===0&&flavour===1&&hunger===0){
+  item=['🍝','پاستای مرغ با سس خامه‌ای؛ گرم، سیرکننده و خوش‌طعم.'];
+ } else if(meal===1&&flavour===0&&hunger===1){
+  item=['🥗','سالاد مرغ گریل‌شده با سس کمی تند؛ سبک و پر از طعم.'];
+ } else if(meal===1&&flavour===1&&hunger===1){
+  item=['🥙','ساندویچ مرغ گریل‌شده با سس ملایم و سبزیجات تازه.'];
+ } else if(meal===0&&flavour===0){
+  item=['🌮','یه غذای گرم مثل تاکو یا مرغ تند با برنج؛ حسابی خوش‌ادویه!'];
+ } else if(meal===0){
+  item=['🍲','خوراک مرغ خامه‌ای یا پاستای ملایم؛ گرم و دلچسب.'];
+ } else if(flavour===0){
+  item=['🌶️','رپ مرغ با سس تند و سبزیجات؛ سبک‌تر اما خوش‌هیجان.'];
+ } else {
+  item=['🥪','ساندویچ مرغ و پنیر گریل‌شده یا سالاد با سس ملایم.'];
+ }
+ emoji.textContent=item[0];el.textContent=item[1];
+}
+function revealEnvelope(){updateFoodRecommendation();showScreen('envelopeScreen');}
 const envelope=$('envelope');
 function openEnvelope(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');setTimeout(()=>showScreen('inviteScreen'),1350);}
 envelope.addEventListener('click',openEnvelope);
@@ -311,8 +352,30 @@ const playfulReplies=[
  ['🍕','آخرین پیشنهاد سرآشپز: غذای دلخواهت، مهمون من!']
 ];
 let lastReply=-1,declineClicks=0;
+const declineButton=$('declineButton');
+function moveDeclineButton(){
+ const spots=[[-24,-14],[34,10],[-52,15],[16,-22],[58,-8],[-12,23],[42,20],[-64,-5]];
+ const [x,y]=spots[(declineClicks-1)%spots.length];
+ const scale=Math.max(.76,1-declineClicks*.035);
+ declineButton.style.transform=`translate(${x}px,${y}px) scale(${scale}) rotate(${(declineClicks%2?7:-7)}deg)`;
+ declineButton.style.opacity=String(Math.max(.45,1-declineClicks*.07));
+ if(declineClicks>=8){
+  declineButton.classList.add('is-hiding');
+  setTimeout(()=>{declineButton.classList.add('is-hidden');$('declineReturn').classList.add('show');},300);
+ }
+}
+$('declineReturn').addEventListener('click',()=>{
+ $('noResponse').classList.remove('show');
+ $('successMessage').classList.remove('show');
+ $('declineReturn').textContent='دعوت رد شد؛ ممنون که صادقانه گفتی 💚';
+ $('declineReturn').disabled=true;
+ $('acceptButton').disabled=true;
+ $('acceptButton').style.opacity='.45';
+ $('declineReturn').style.textDecoration='none';
+});
 $('declineButton').addEventListener('click',()=>{
  declineClicks++;
+ moveDeclineButton();
  let next;do{next=Math.floor(Math.random()*playfulReplies.length)}while(next===lastReply);
  lastReply=next;
  $('responseEmoji').textContent=playfulReplies[next][0];
