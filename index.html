@@ -1,161 +1,237 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f1e8">
-<meta name="description" content="یه خبر خوب: ناهارت امروز مهمون منه!">
-<title>LunchMe | امروز مهمون منی!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d19">
+<meta name="description" content="یه سورپرایز خوشمزه؛ ناهارت امروز مهمون منی!">
+<title>LunchMe — یه ناهار مهمون من</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#202b27;--green:#285b49;--lime:#d8f078;--paper:#f6f1e8;--orange:#f28b54;--muted:#758078}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:Vazirmatn,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#9b9b7c55 .7px,transparent .7px);background-size:13px 13px}
-.wrap{width:min(1080px,calc(100% - 36px));margin:auto;position:relative}
-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #263d301e}
-.brand{font-size:21px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--green)}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#7a8279;font-weight:700}
-.pill{border:1px solid #285b4933;border-radius:30px;padding:8px 14px;font-size:10px;font-weight:800;color:var(--green)}
-main{padding:55px 0 42px}.layout{display:grid;grid-template-columns:1fr 1.08fr;gap:28px;align-items:center}
-.visual{min-height:530px;background:var(--green);border-radius:8px;position:relative;overflow:hidden;padding:38px;color:white;display:flex;flex-direction:column;justify-content:space-between;box-shadow:12px 12px 0 #d9e3cb}
-.visual:before,.visual:after{content:"";position:absolute;border:1px solid #ffffff27;border-radius:50%;width:410px;height:410px;left:-125px;top:50px}
-.visual:after{width:300px;height:300px;left:-70px;top:105px}
-.sticker{position:relative;z-index:1;align-self:flex-start;background:var(--lime);color:var(--ink);padding:9px 14px;border-radius:4px;font-size:11px;font-weight:900;transform:rotate(-4deg)}
-.plate{position:relative;z-index:1;align-self:center;width:230px;height:230px;border-radius:50%;background:#f6f1e8;display:grid;place-items:center;box-shadow:0 18px 45px #142e2580,inset 0 0 0 12px #e6ddcd,inset 0 0 0 15px #fff}
-.plate span{font-size:94px;color:var(--green);line-height:1}
-.visual-bottom{position:relative;z-index:1}.visual-bottom strong{display:block;font-size:30px;line-height:1.5}.visual-bottom small{display:block;color:#d4e4d7;font-size:11px;margin-top:8px}
-.ticket{background:#fffdf8;border:1px solid #e8e1d5;border-radius:8px;padding:clamp(25px,4vw,48px);position:relative;box-shadow:0 20px 55px #263d3010}
-.ticket:before,.ticket:after{content:"";position:absolute;top:52%;width:25px;height:25px;border-radius:50%;background:var(--paper);border:1px solid #e8e1d5}
-.ticket:before{right:-13px;border-right:0}.ticket:after{left:-13px;border-left:0}
-.ticket-top{display:flex;justify-content:space-between;align-items:center;color:#8b938b;font-size:10px;font-weight:800}.stamp{border:1px dashed var(--orange);color:#d87543;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;text-align:center;font-size:9px;line-height:1.3;transform:rotate(9deg)}
-h1{font-size:clamp(35px,5vw,57px);line-height:1.45;letter-spacing:-2px;margin:26px 0 12px;font-weight:900}h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 65%,var(--lime) 65%)}
-.lead{font-size:14px;line-height:2.25;color:#68746b;margin:0}
-.highlight{margin:23px 0;padding:15px 17px;border-right:4px solid var(--orange);background:#fff4e9;border-radius:3px;color:#754a32;font-weight:800;font-size:13px;line-height:2}
-.details{font-size:12px;color:#7b857d;line-height:2.2}
-.cta-wrap{margin-top:27px}.accept{width:100%;border:0;border-radius:5px;padding:18px 16px;background:var(--orange);color:#fff;font:900 15px Vazirmatn;cursor:pointer;box-shadow:0 7px 0 #ce6d3e;transition:transform .15s,box-shadow .15s}.accept:hover{transform:translateY(-2px);box-shadow:0 9px 0 #ce6d3e}.accept:active{transform:translateY(4px);box-shadow:0 3px 0 #ce6d3e}
-.subnote{text-align:center;font-size:10px;color:#9aa097;margin-top:13px}
-.success{display:none;margin-top:17px;background:#edf5e8;border:1px solid #d5e5c9;border-radius:5px;padding:16px;text-align:center;color:var(--green);font-size:13px;line-height:2}.success.show{display:block;animation:pop .3s ease}.success strong{display:block;font-size:16px}
-footer{padding:25px 0 30px;text-align:center;color:#9aa097;font-size:10px}
-@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}@media(max-width:800px){header{height:70px}main{padding:32px 0}.layout{grid-template-columns:1fr;gap:22px}.ticket{order:1;padding:29px 25px}.visual{order:2;min-height:340px;padding:27px}.plate{width:155px;height:155px}.plate span{font-size:65px}.visual-bottom strong{font-size:23px}h1{font-size:39px}}@media(max-width:380px){.pill{font-size:9px;padding:7px 10px}h1{font-size:34px}}
+:root{--night:#101d19;--night2:#172923;--green:#a8d7a0;--mint:#dcebd4;--cream:#f6f3eb;--paper:#fffdf7;--orange:#f39a68;--muted:#aab8ae;--ink:#17231e;--line:#e8e8dc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--cream);font-family:Vazirmatn,sans-serif;overflow-x:hidden}
+button{font-family:inherit}
+.bg-glow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg-glow:before,.bg-glow:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.2}
+.bg-glow:before{width:580px;height:580px;background:radial-gradient(circle,#497b60 0,transparent 68%);top:-270px;right:-150px}
+.bg-glow:after{width:520px;height:520px;background:radial-gradient(circle,#b26b4d 0,transparent 70%);bottom:-320px;left:-180px}
+.shell{width:min(1120px,calc(100% - 44px));margin:auto;position:relative;z-index:1}
+.topbar{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff15}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:23px;letter-spacing:-1px}
+.logo-mark{width:39px;height:39px;border-radius:13px;background:var(--green);color:var(--night);display:grid;place-items:center;font-size:21px;transform:rotate(-8deg)}
+.logo span{color:var(--green)}
+.logo small{display:block;color:#87988d;font-size:9px;letter-spacing:3px;font-weight:700;margin-top:-3px}
+.top-note{border:1px solid #ffffff24;border-radius:30px;padding:9px 15px;color:#c5d0c8;font-size:11px}
+.top-note b{color:var(--green);margin-left:5px}
+.screen{min-height:calc(100vh - 140px);display:none;align-items:center;padding:46px 0}
+.screen.active{display:flex;animation:screenIn .55s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.quiz-layout{width:100%;display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}
+.eyebrow:before{content:"";width:25px;height:1px;background:var(--orange)}
+.intro-title{font-size:clamp(34px,5vw,58px);line-height:1.55;letter-spacing:-2px;margin:18px 0 14px;font-weight:900}
+.intro-title span{color:var(--green)}
+.intro-copy{color:#aab8ae;font-size:14px;line-height:2.4;max-width:390px}
+.food-art{height:440px;position:relative;display:grid;place-items:center}
+.art-orbit{position:absolute;width:360px;height:360px;border:1px solid #dcebd426;border-radius:50%}
+.art-orbit:before,.art-orbit:after{content:"";position:absolute;border:1px solid #dcebd41c;border-radius:50%;inset:24px}
+.art-orbit:after{inset:50px}
+.art-plate{width:260px;height:260px;border-radius:50%;background:linear-gradient(145deg,#fffdf5,#dce5d5);box-shadow:0 30px 90px #0007,inset 0 0 0 12px #fff,inset 0 0 0 15px #d5ddce;display:grid;place-items:center;position:relative;z-index:1}
+.art-plate:before{content:"";position:absolute;inset:34px;border:1px solid #b7c8ad;border-radius:50%}
+.art-food{font-size:104px;filter:drop-shadow(0 10px 8px #0002);transform:rotate(-9deg)}
+.float-tag{position:absolute;z-index:2;background:#20372d;border:1px solid #ffffff20;border-radius:14px;padding:11px 15px;box-shadow:0 12px 30px #0003;font-size:11px;color:#e5eee4}
+.float-tag strong{display:block;color:var(--green);font-size:14px}
+.tag-one{top:70px;right:5px;transform:rotate(5deg)}.tag-two{bottom:65px;left:2px;transform:rotate(-5deg)}
+.quiz-card{background:var(--cream);color:var(--ink);border-radius:24px;padding:clamp(25px,4vw,43px);box-shadow:0 25px 80px #0003;position:relative;overflow:hidden}
+.quiz-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#e8efdf;left:-90px;bottom:-105px}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.quiz-label{font-size:10px;font-weight:900;color:#738174;letter-spacing:1px}
+.progress-count{font-size:11px;color:#7a877a;font-weight:800}
+.progress{height:5px;border-radius:9px;background:#e2e6dc;margin:17px 0 29px;overflow:hidden;position:relative;z-index:1}
+.progress span{display:block;height:100%;width:33.333%;background:#497b60;border-radius:9px;transition:width .35s ease}
+.question-number{font-size:11px;color:#8a9588;font-weight:800}
+.question-title{font-size:clamp(22px,3vw,30px);line-height:1.8;margin:7px 0 5px;font-weight:900;letter-spacing:-.7px;position:relative;z-index:1}
+.question-sub{font-size:12px;color:#7d887d;line-height:2;margin:0 0 22px;position:relative;z-index:1}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.option{border:1px solid #dfe4d9;background:#fffefa;color:#34443a;border-radius:12px;min-height:65px;padding:12px;text-align:right;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:10px}
+.option:hover{border-color:#9bb99a;transform:translateY(-2px);background:#f8fbf3}
+.option.selected{border-color:#497b60;background:#eaf2e5;box-shadow:inset 0 0 0 1px #497b60}
+.option .emoji{font-size:21px}
+.option:focus-visible,.primary:focus-visible,.text-button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.quiz-actions{position:relative;z-index:1;margin-top:22px}
+.primary{border:0;border-radius:12px;background:var(--night2);color:white;width:100%;padding:16px;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
+.primary:hover:not(:disabled){background:#2c5945;transform:translateY(-2px)}
+.primary:disabled{opacity:.35;cursor:not-allowed}
+.skip{display:block;margin:13px auto 0;border:0;background:transparent;color:#899287;font-size:11px;cursor:pointer}
+.quiz-feedback{height:18px;text-align:center;color:#648263;font-size:10px;margin-top:8px}
+.envelope-wrap{text-align:center;width:100%;max-width:620px;margin:auto}
+.envelope-wrap .eyebrow{justify-content:center}
+.envelope-title{font-size:clamp(30px,5vw,48px);font-weight:900;margin:15px 0 8px}
+.envelope-sub{color:#aab8ae;font-size:13px;line-height:2;margin:0 0 40px}
+.envelope{width:min(350px,78vw);height:225px;margin:0 auto;position:relative;cursor:pointer;perspective:900px;filter:drop-shadow(0 24px 35px #0006);outline:none}
+.env-back{position:absolute;inset:0;background:#315c48;border-radius:12px}
+.env-letter{position:absolute;left:8%;width:84%;height:88%;bottom:7px;background:#fffdf7;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1b3428;transition:transform .95s cubic-bezier(.2,.8,.2,1) .18s;z-index:2}
+.env-letter b{font-size:24px}.env-letter small{font-size:10px;color:#839082;margin-top:7px}
+.env-pocket{position:absolute;inset:0;background:#47765b;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3;border-radius:0 0 12px 12px}
+.env-flap{position:absolute;inset:0;background:#639273;clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:50% 0;transition:transform .75s ease;z-index:4;backface-visibility:hidden}
+.env-seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:53px;height:53px;border-radius:50%;background:var(--orange);border:4px solid #f9c5a5;color:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 5px 15px #0003;transition:.3s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .env-letter{transform:translateY(-120px)}
+.envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.envelope:hover:not(.open){transform:translateY(-4px)}
+.envelope:focus-visible{outline:3px solid var(--orange);outline-offset:10px;border-radius:12px}
+.tap-hint{margin-top:30px;color:var(--green);font-size:12px;font-weight:800}
+.tap-hint small{display:block;color:#85968a;font-weight:400;font-size:10px;margin-top:7px}
+.invite-screen{padding:42px 0}
+.invite-shell{width:100%;background:var(--cream);color:var(--ink);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 28px 90px #0005;min-height:560px}
+.invite-visual{background:linear-gradient(145deg,#294b3a,#172c23);position:relative;overflow:hidden;padding:38px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.invite-visual:before{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff18;border-radius:50%;left:-165px;top:75px}
+.invite-visual:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff18;border-radius:50%;left:-115px;top:125px}
+.visual-label{position:relative;z-index:1;font-size:10px;letter-spacing:2px;color:#d4e5d3;font-weight:800}
+.visual-center{position:relative;z-index:1;display:grid;place-items:center;flex:1}
+.big-plate{width:240px;height:240px;border-radius:50%;background:linear-gradient(145deg,#fffdf7,#dce8d7);display:grid;place-items:center;box-shadow:0 22px 60px #0005,inset 0 0 0 12px white,inset 0 0 0 16px #d6e0d1;position:relative}
+.big-plate:after{content:"";position:absolute;inset:31px;border:1px solid #bdcdb8;border-radius:50%}
+.big-plate span{font-size:88px;filter:drop-shadow(0 8px 7px #0002)}
+.visual-caption{position:relative;z-index:1}.visual-caption strong{font-size:27px;line-height:1.7;display:block}.visual-caption small{font-size:11px;color:#c3d6c6}
+.invite-copy{padding:clamp(28px,5vw,54px);display:flex;flex-direction:column;justify-content:center}
+.ticket-meta{display:flex;justify-content:space-between;align-items:center;color:#899386;font-size:10px;font-weight:900;letter-spacing:1px}
+.stamp{width:62px;height:62px;border:1px dashed #e28d62;color:#d77e52;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1.35;font-size:10px;transform:rotate(8deg)}
+.invite-title{font-size:clamp(36px,4.7vw,55px);line-height:1.5;letter-spacing:-1.7px;margin:18px 0 12px;font-weight:900}
+.invite-title span{color:#3f7553;position:relative}
+.invite-title span:after{content:"";position:absolute;height:9px;background:#d9e8a7;bottom:5px;right:0;left:0;z-index:0;opacity:.8}
+.invite-title span{isolation:isolate}.invite-title span:after{z-index:-1}
+.invite-lead{font-size:13px;line-height:2.4;color:#69766b;margin:0}
+.invite-highlight{margin:21px 0;padding:14px 16px;background:#edf3e6;border-right:3px solid #6d9a69;border-radius:7px;color:#365b3d;font-size:12px;line-height:2.1;font-weight:800}
+.invite-detail{font-size:11px;line-height:2.2;color:#899287;margin:0}
+.accept{width:100%;margin-top:25px;border:0;border-radius:12px;background:#e98d5d;color:#fff;padding:17px 15px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #c66f45;transition:.2s}
+.accept:hover{transform:translateY(-2px);box-shadow:0 7px 0 #c66f45}
+.accept:disabled{background:#668c6c;box-shadow:0 5px 0 #486b4e;cursor:default}
+.after-note{text-align:center;color:#a1a99d;font-size:10px;margin-top:14px}
+.success{display:none;margin-top:17px;padding:16px;background:#eaf3e5;border:1px solid #d4e5cb;border-radius:10px;text-align:center;color:#365b3d;font-size:12px;line-height:2}
+.success.show{display:block;animation:screenIn .35s ease}
+.success strong{display:block;font-size:16px}
+.footer{padding:15px 0 26px;text-align:center;color:#718278;font-size:10px}
+@media(max-width:850px){.quiz-layout{grid-template-columns:1fr;gap:12px}.food-art{height:235px;order:-1}.art-orbit{width:220px;height:220px}.art-orbit:before{inset:15px}.art-orbit:after{inset:30px}.art-plate{width:165px;height:165px}.art-plate:before{inset:23px}.art-food{font-size:65px}.tag-one{top:5px;right:10%}.tag-two{bottom:5px;left:9%}.intro-copy{max-width:600px}.quiz-card{max-width:650px;width:100%;margin:0 auto}.intro-title{font-size:40px;margin:8px 0}.invite-shell{grid-template-columns:1fr}.invite-visual{min-height:340px}.big-plate{width:180px;height:180px}.big-plate span{font-size:68px}.big-plate:after{inset:25px}.visual-caption strong{font-size:22px}.invite-copy{padding:32px}}
+@media(max-width:520px){.shell{width:min(100% - 28px,1120px)}.topbar{height:72px}.logo{font-size:20px}.logo-mark{width:34px;height:34px}.top-note{font-size:9px;padding:8px 10px}.screen{min-height:calc(100vh - 115px);padding:28px 0}.food-art{height:205px}.intro-title{font-size:34px}.intro-copy{font-size:12px}.quiz-card{padding:23px 19px;border-radius:18px}.question-title{font-size:22px}.options{gap:8px}.option{min-height:62px;padding:9px;font-size:11px}.option .emoji{font-size:18px}.invite-visual{min-height:290px;padding:25px}.invite-copy{padding:27px 22px}.invite-title{font-size:39px}.invite-shell{border-radius:18px}.envelope{height:195px}.envelope.open .env-letter{transform:translateY(-105px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body><style>
+<body>
+<div class="bg-glow"></div>
+<div class="shell">
+<header class="topbar">
+ <div class="logo"><div class="logo-mark">♡</div><div>Lunch<span>Me.</span><small>A LITTLE LUNCH SURPRISE</small></div></div>
+ <div class="top-note"><b>✦</b> یه اتفاق خوشمزه در راهه</div>
+</header>
 
-/* A playful three-question warm-up before the envelope */
-.prequiz{position:relative;z-index:2;width:min(100%,430px);margin:0 auto 22px;background:#fffdf8;border:1px solid #e8e1d5;border-radius:12px;padding:25px 24px;box-shadow:0 16px 38px #263d3012;text-align:right}
-.quiz-top{display:flex;align-items:center;justify-content:space-between;color:#8b938b;font-size:10px;font-weight:800;margin-bottom:18px}
-.quiz-dots{display:flex;gap:6px;direction:ltr}.quiz-dots i{width:7px;height:7px;border-radius:50%;background:#e5e3d9}.quiz-dots i.active{background:#f28b54}
-.quiz-question{font-size:20px;line-height:1.9;font-weight:900;color:#202b27;margin:0 0 7px}
-.quiz-sub{font-size:11px;color:#818a80;line-height:2;margin:0 0 18px}
-.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.quiz-option{border:1px solid #dfe6d9;background:#f6f8f0;color:#285b49;border-radius:7px;padding:12px 9px;font:700 12px Vazirmatn;cursor:pointer;transition:.18s}
-.quiz-option:hover{background:#eaf2df;border-color:#9bb88d;transform:translateY(-1px)}
-.quiz-option:focus-visible,.quiz-next:focus-visible{outline:3px solid #f28b54;outline-offset:3px}
-.quiz-next{width:100%;margin-top:12px;border:0;border-radius:7px;background:#285b49;color:white;padding:13px;font:800 13px Vazirmatn;cursor:pointer}
-.quiz-next:disabled{opacity:.4;cursor:not-allowed}
-.quiz-skip{display:block;margin:11px auto 0;border:0;background:transparent;color:#9aa097;font:11px Vazirmatn;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.quiz-feedback{min-height:20px;margin-top:10px;color:#d87543;font-size:10px;text-align:center}
-.envelope-stage{display:none}.envelope-stage.ready{display:block;animation:pop .45s ease}
-.envelope-screen{align-content:center;overflow-y:auto}
-@media(max-width:420px){.prequiz{padding:21px 18px}.quiz-question{font-size:18px}.quiz-option{font-size:11px}}
-
-/* Opening envelope intro */
-.envelope-screen{position:fixed;inset:0;z-index:20;background:#f6f1e8;display:grid;place-items:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}
-.envelope-screen:before{content:"";position:absolute;inset:0;opacity:.28;background-image:radial-gradient(#9b9b7c55 .7px,transparent .7px);background-size:13px 13px}
-.envelope-screen.gone{opacity:0;visibility:hidden;pointer-events:none}
-.envelope-intro{position:relative;z-index:1;text-align:center;width:min(100%,440px)}
-.envelope-kicker{font-size:11px;font-weight:800;letter-spacing:2px;color:#758078;margin-bottom:18px}
-.envelope-instruction{font-size:14px;color:#285b49;font-weight:800;margin-top:27px}
-.envelope-hint{font-size:10px;color:#969c91;margin-top:7px}
-.envelope{width:min(310px,78vw);height:205px;margin:0 auto;position:relative;cursor:pointer;perspective:900px;filter:drop-shadow(0 20px 24px #263d3024);outline:none}
-.envelope-back{position:absolute;inset:0;background:#285b49;border-radius:7px}
-.envelope-letter{position:absolute;left:8%;width:84%;height:88%;bottom:5px;background:#fffdf8;border:1px solid #e8e1d5;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#285b49;transition:transform 1s cubic-bezier(.2,.8,.2,1) .18s;z-index:2}
-.envelope-letter b{font-size:20px;letter-spacing:-.5px}.envelope-letter small{font-size:10px;color:#8b938b;margin-top:6px}
-.envelope-pocket{position:absolute;inset:0;background:#39735c;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3;border-radius:0 0 7px 7px}
-.envelope-flap{position:absolute;inset:0;background:#4b866d;clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:50% 0;transition:transform .75s ease;z-index:4;backface-visibility:hidden}
-.envelope-seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#f28b54;border:3px solid #f8c19f;color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 3px 12px #16392b40;transition:opacity .3s,transform .3s}
-.envelope.open .envelope-flap{transform:rotateX(180deg);z-index:1}
-.envelope.open .envelope-letter{transform:translateY(-112px);transition-delay:.12s}
-.envelope.open .envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
-.envelope:hover:not(.open){transform:translateY(-3px)}
-.envelope:focus-visible{outline:3px solid #f28b54;outline-offset:9px;border-radius:8px}
-@media(max-width:420px){.envelope{height:185px}.envelope.open .envelope-letter{transform:translateY(-100px)}}
-@media(prefers-reduced-motion:reduce){.envelope-screen,.envelope-flap,.envelope-letter,.envelope-seal{transition-duration:.01ms!important}}
-</style>
-<div class="envelope-screen" id="envelopeScreen">
- <div class="envelope-intro">
-  <div class="envelope-kicker">A LITTLE SURPRISE FROM LUNCHME</div>
-  <section class="prequiz" id="prequiz" aria-live="polite">
-   <div class="quiz-top"><span id="quiz-count">سؤال ۱ از ۳</span><span class="quiz-dots"><i class="active"></i><i></i><i></i></span></div>
-   <h2 class="quiz-question" id="quiz-question">اول از همه، حالت چطوره؟ 😊</h2>
-   <p class="quiz-sub" id="quiz-sub">قبل از باز کردن پاکت، سه تا سؤال کوچولوی بامزه دارم!</p>
-   <div class="quiz-options" id="quiz-options">
-    <button class="quiz-option" type="button" data-answer="عالی‌ام">عالیم، تو چطوری؟ ✨</button>
-    <button class="quiz-option" type="button" data-answer="یه کم خسته‌ام">یه کم خسته‌ام 😌</button>
+<section class="screen active" id="quizScreen">
+ <div class="quiz-layout">
+  <div class="intro">
+   <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+   <h1 class="intro-title">قبل از سورپرایز،<br><span>سه سؤال خوشمزه!</span></h1>
+   <p class="intro-copy">می‌خوام یه دعوت کوچولوی خوشحال‌کننده برات داشته باشم. فقط سه تا سؤال درباره ناهار؛ بعدش پاکت مخصوصت رو باز می‌کنی. 🍽️</p>
+   <div class="food-art" aria-hidden="true">
+    <div class="art-orbit"></div><div class="art-plate"><span class="art-food">🥗</span></div>
+    <div class="float-tag tag-one"><strong>Fresh mood</strong>حال خوب از همین‌جا شروع می‌شه</div>
+    <div class="float-tag tag-two"><strong>Made with love ♡</strong>یه سورپرایز از طرف من</div>
    </div>
-   <button class="quiz-next" id="quiz-next" type="button" disabled>بعدی، بپرس! ←</button>
-   <button class="quiz-skip" id="quiz-skip" type="button">بی‌خیال سؤال‌ها، بریم سراغ پاکت</button>
-   <div class="quiz-feedback" id="quiz-feedback"></div>
-  </section>
-  <div class="envelope-stage" id="envelopeStage">
-   <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت دعوت">
-    <div class="envelope-back"></div>
-    <div class="envelope-letter"><b>یه خبر خوب! ♡</b><small>این پاکت رو باز کن...</small></div>
-    <div class="envelope-pocket"></div><div class="envelope-flap"></div><div class="envelope-seal">♡</div>
+  </div>
+  <div class="quiz-card">
+   <div class="quiz-head"><span class="quiz-label">LUNCH PERSONALITY QUIZ</span><span class="progress-count" id="progressCount">۰۳ / ۰۱</span></div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <div class="question-number" id="questionNumber">سؤال اول</div>
+   <h2 class="question-title" id="questionTitle">برای ناهار بیشتر چی می‌چسبه؟ 😋</h2>
+   <p class="question-sub" id="questionSub">امروز دلت یه غذای گرم و حسابی می‌خواد یا یه انتخاب سبک؟</p>
+   <div class="options" id="options">
+    <button class="option" type="button" data-index="0"><span class="emoji">🍲</span> غذای گرم و حسابی</button>
+    <button class="option" type="button" data-index="1"><span class="emoji">🥗</span> غذای سبک و جمع‌وجور</button>
    </div>
-   <div class="envelope-instruction">حالا نوبت سورپرایزه! 💌</div>
-   <div class="envelope-hint">برای باز کردن نامه، روی پاکت بزن</div>
+   <div class="quiz-actions">
+    <button class="primary" id="nextQuestion" type="button" disabled>بریم سؤال بعدی <span>←</span></button>
+    <button class="skip" id="skipQuiz" type="button">سؤال‌ها رو رد می‌کنم، سورپرایزم کن</button>
+    <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+   </div>
   </div>
  </div>
-</div>
-<div class="wrap">
-<header><div class="brand">Lunch<span>Me.</span><small>GOOD FOOD. GOOD MOOD.</small></div><div class="pill">یه سورپرایز کوچولو برات دارم ✦</div></header>
-<main><div class="layout">
-<section class="visual"><div class="sticker">هدیه‌ی امروز 🎁</div><div class="plate"><span>♡</span></div><div class="visual-bottom"><strong>امروز یه خرج<br>خوشحال‌کننده دارم!</strong><small>نگران حساب و کتابش هم نباش :)</small></div></section>
-<section class="ticket"><div class="ticket-top"><span>LUNCHME · GIFT PASS</span><div class="stamp">۱۰۰٪<br>مهمون من</div></div>
-<h1>یه خبر خوب!<br><em>ناهارت با منه.</em></h1>
-<p class="lead">امروز می‌خوام ناهارت رو مهمونت کنم. هر چیزی که خودت دوست داری سفارش بده؛ انتخابش کاملاً با خودته.</p>
-<div class="highlight">تو فقط سفارش بده، هزینه‌ش رو من حساب می‌کنم. همین‌قدر ساده! 🌱</div>
-<p class="details">نه لازم به قرار گذاشتنه، نه انتخاب از منوهای این صفحه؛ فقط ناهار خودت رو سفارش بده و بهم خبر بده تا پرداختش کنم.</p>
-<div class="cta-wrap"><button class="accept" id="accept">باشه، قبول! ناهارم با تو ❤️</button><div class="subnote">این پیشنهاد خوشمزه، قابل رد کردن نیست! 😉</div></div>
-<div class="success" id="success" aria-live="polite"><strong>آفرین به این انتخاب خوب! 🥳</strong>هر وقت سفارشت رو ثبت کردی، فقط بهم خبر بده تا حسابش رو پرداخت کنم. نوش جانت! ❤️</div>
 </section>
-</div></main><footer>با عشق و بدون حساب‌وکتاب اضافه · LunchMe © 2026</footer></div>
+
+<section class="screen" id="envelopeScreen">
+ <div class="envelope-wrap">
+  <div class="eyebrow">YOUR LITTLE SURPRISE IS READY</div>
+  <h1 class="envelope-title">جواب‌هات ثبت شد! 💚</h1>
+  <p class="envelope-sub">حالا وقتشه ببینی توی این پاکت چه خبره...</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت دعوت">
+   <div class="env-back"></div>
+   <div class="env-letter"><b>برای تو، با عشق ♡</b><small>یه خبر خوشمزه داخلشه</small></div>
+   <div class="env-pocket"></div><div class="env-flap"></div><div class="env-seal">♡</div>
+  </div>
+  <div class="tap-hint">پاکت رو باز کن 💌<small>برای دیدن دعوتت روی پاکت بزن</small></div>
+ </div>
+</section>
+
+<section class="screen invite-screen" id="inviteScreen">
+ <div class="invite-shell">
+  <div class="invite-visual">
+   <div class="visual-label">LUNCHME · A GIFT FOR YOU</div>
+   <div class="visual-center"><div class="big-plate"><span>🍝</span></div></div>
+   <div class="visual-caption"><strong>امروز نوبت<br>یه لبخند خوشمزه‌ست.</strong><small>GOOD FOOD. BETTER MOOD.</small></div>
+  </div>
+  <div class="invite-copy">
+   <div class="ticket-meta"><span>YOUR PERSONAL LUNCH PASS</span><div class="stamp">۱۰۰٪<br>مهمون من</div></div>
+   <h1 class="invite-title">یه خبر خوب!<br><span>ناهارت با منه.</span></h1>
+   <p class="invite-lead">امروز می‌خوام ناهارت رو مهمونت کنم. هر چیزی که خودت دوست داری سفارش بده؛ انتخابش کاملاً با خودته.</p>
+   <div class="invite-highlight">تو فقط سفارش بده، هزینه‌ش رو من حساب می‌کنم. همین‌قدر ساده! 🌿</div>
+   <p class="invite-detail">نه لازم به قرار گذاشتنه، نه انتخاب از منوی این صفحه؛ فقط ناهار خودت رو سفارش بده و بهم خبر بده تا پرداختش کنم.</p>
+   <button class="accept" id="acceptButton" type="button">قبوله! ناهارم با تو ❤️</button>
+   <div class="after-note">یه ناهار خوشمزه، مهمون من؛ نوش جانت!</div>
+   <div class="success" id="successMessage" aria-live="polite"><strong>پس قرارمون شد! 🥳</strong>هر وقت سفارشت رو ثبت کردی، فقط بهم خبر بده تا هزینه‌ش رو پرداخت کنم. نوش جانت! ❤️</div>
+  </div>
+ </div>
+</section>
+<footer class="footer">A LITTLE KINDNESS, SERVED FRESH · LunchMe © 2026</footer>
+</div>
+
 <script>
-document.getElementById('accept').addEventListener('click',()=>{const box=document.getElementById('success');box.classList.add('show');document.getElementById('accept').textContent='قبول شد! نوش جانت ❤️';document.getElementById('accept').disabled=true;box.scrollIntoView({behavior:'smooth',block:'nearest'});});
-</script><script>
-const envelope=document.getElementById('envelope');
-const envelopeScreen=document.getElementById('envelopeScreen');
-const envelopeStage=document.getElementById('envelopeStage');
-const prequiz=document.getElementById('prequiz');
-const quizQuestion=document.getElementById('quiz-question');
-const quizSub=document.getElementById('quiz-sub');
-const quizOptions=document.getElementById('quiz-options');
-const quizNext=document.getElementById('quiz-next');
-const quizCount=document.getElementById('quiz-count');
-const quizFeedback=document.getElementById('quiz-feedback');
-const quizDots=[...document.querySelectorAll('.quiz-dots i')];
 const questions=[
- {q:'برای ناهار بیشتر چی می‌چسبه؟ 😋',s:'اول ببینیم ذائقه‌ات امروز چه حال‌وهوایی داره!',a:['یه غذای گرم و حسابی 🍲','یه غذای سبک و جمع‌وجور 🥗']},
- {q:'معمولاً ناهار رو چه‌جوری دوست داری؟',s:'هر کدوم رو بیشتر می‌پسندی انتخاب کن!',a:['با خیال راحت و مفصل 😍','سریع و بی‌دردسر 😌']},
- {q:'و سؤال آخر؛ الان چقدر گرسنه‌ای؟',s:'این یکی رو کاملاً صادقانه جواب بده! 😄',a:['خیلی! وقت ناهاره 🍽️','فعلاً یه کم، ولی جا دارم 💚']}
+ {title:'برای ناهار بیشتر چی می‌چسبه؟ 😋',sub:'امروز دلت یه غذای گرم و حسابی می‌خواد یا یه انتخاب سبک؟',answers:[['🍲','غذای گرم و حسابی'],['🥗','غذای سبک و جمع‌وجور']]},
+ {title:'معمولاً چه طعمی رو بیشتر می‌پسندی؟',sub:'از بین این دو حال‌وهوای خوشمزه یکی رو انتخاب کن.',answers:[['🌶️','تند و پرادویه'],['🧀','ملایم و خامه‌ای']]},
+ {title:'الان چقدر گرسنه‌ای؟',sub:'آخرین سؤال! ببینیم وقت یه ناهار مفصل رسیده یا نه 😄',answers:[['🍽️','خیلی گرسنه‌ام!'],['🍓','یه چیز سبک هم کافیه']]}
 ];
-let questionIndex=0,selectedAnswer='';
+let current=0,chosen=-1;
+const $=id=>document.getElementById(id);
+const persianDigits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 function renderQuestion(){
- const q=questions[questionIndex];selectedAnswer='';
- quizCount.textContent='سؤال '+(questionIndex+1)+' از ۳';
- quizQuestion.textContent=q.q;quizSub.textContent=q.s;
- quizDots.forEach((dot,i)=>dot.classList.toggle('active',i<=questionIndex));
- quizOptions.innerHTML='';
- q.a.forEach(answer=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=answer;b.addEventListener('click',()=>{selectedAnswer=answer;quizOptions.querySelectorAll('button').forEach(x=>{x.style.background='';x.style.borderColor='';});b.style.background='#e3edcf';b.style.borderColor='#78966a';quizNext.disabled=false;quizFeedback.textContent='چه جواب خوبی! 💚';});quizOptions.appendChild(b);});
- quizNext.disabled=true;quizFeedback.textContent='';
- quizNext.textContent=questionIndex===2?'بریم سراغ سورپرایز! 💌':'بعدی، بپرس! ←';
+ const q=questions[current];chosen=-1;
+ $('questionNumber').textContent=['سؤال اول','سؤال دوم','سؤال سوم'][current];
+ $('questionTitle').textContent=q.title;$('questionSub').textContent=q.sub;
+ $('progressCount').textContent=persianDigits(current+1)+'۳ / ';
+ $('progressCount').textContent=persianDigits(current+1)+' از ۳';
+ $('progressBar').style.width=((current+1)/3*100)+'%';
+ $('options').innerHTML='';
+ q.answers.forEach((a,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='option';
+  b.innerHTML='<span class="emoji"></span><span class="answer-label"></span>';
+  b.querySelector('.emoji').textContent=a[0];b.querySelector('.answer-label').textContent=a[1];
+  b.addEventListener('click',()=>{chosen=i;document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('nextQuestion').disabled=false;$('quizFeedback').textContent='انتخاب خوشمزه‌ایه! ✨';});
+  $('options').appendChild(b);
+ });
+ $('nextQuestion').disabled=true;$('quizFeedback').textContent='';
+ $('nextQuestion').innerHTML=current===2?'پاکت سورپرایزم رو نشون بده 💌':'بریم سؤال بعدی <span>←</span>';
 }
-function revealEnvelope(){prequiz.style.display='none';envelopeStage.classList.add('ready');envelope.focus();}
-quizNext.addEventListener('click',()=>{if(!selectedAnswer)return;if(questionIndex<2){questionIndex++;renderQuestion();}else{revealEnvelope();}});
-document.getElementById('quiz-skip').addEventListener('click',revealEnvelope);
-function openEnvelope(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');setTimeout(()=>envelopeScreen.classList.add('gone'),1250);setTimeout(()=>envelopeScreen.remove(),2050);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function revealEnvelope(){showScreen('envelopeScreen');}
+$('nextQuestion').addEventListener('click',()=>{if(chosen<0)return;if(current<2){current++;renderQuestion();}else revealEnvelope();});
+$('skipQuiz').addEventListener('click',revealEnvelope);
+const envelope=$('envelope');
+function openEnvelope(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');setTimeout(()=>showScreen('inviteScreen'),1350);}
 envelope.addEventListener('click',openEnvelope);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
+$('acceptButton').addEventListener('click',()=>{$('successMessage').classList.add('show');$('acceptButton').textContent='قبول شد! نوش جانت ❤️';$('acceptButton').disabled=true;});
 renderQuestion();
 </script>
-</body></html>
+</body>
+</html>
