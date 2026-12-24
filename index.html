@@ -39,6 +39,25 @@ footer{padding:25px 0 30px;text-align:center;color:#9aa097;font-size:10px}
 </style>
 </head>
 <body><style>
+
+/* A playful three-question warm-up before the envelope */
+.prequiz{position:relative;z-index:2;width:min(100%,430px);margin:0 auto 22px;background:#fffdf8;border:1px solid #e8e1d5;border-radius:12px;padding:25px 24px;box-shadow:0 16px 38px #263d3012;text-align:right}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;color:#8b938b;font-size:10px;font-weight:800;margin-bottom:18px}
+.quiz-dots{display:flex;gap:6px;direction:ltr}.quiz-dots i{width:7px;height:7px;border-radius:50%;background:#e5e3d9}.quiz-dots i.active{background:#f28b54}
+.quiz-question{font-size:20px;line-height:1.9;font-weight:900;color:#202b27;margin:0 0 7px}
+.quiz-sub{font-size:11px;color:#818a80;line-height:2;margin:0 0 18px}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quiz-option{border:1px solid #dfe6d9;background:#f6f8f0;color:#285b49;border-radius:7px;padding:12px 9px;font:700 12px Vazirmatn;cursor:pointer;transition:.18s}
+.quiz-option:hover{background:#eaf2df;border-color:#9bb88d;transform:translateY(-1px)}
+.quiz-option:focus-visible,.quiz-next:focus-visible{outline:3px solid #f28b54;outline-offset:3px}
+.quiz-next{width:100%;margin-top:12px;border:0;border-radius:7px;background:#285b49;color:white;padding:13px;font:800 13px Vazirmatn;cursor:pointer}
+.quiz-next:disabled{opacity:.4;cursor:not-allowed}
+.quiz-skip{display:block;margin:11px auto 0;border:0;background:transparent;color:#9aa097;font:11px Vazirmatn;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.quiz-feedback{min-height:20px;margin-top:10px;color:#d87543;font-size:10px;text-align:center}
+.envelope-stage{display:none}.envelope-stage.ready{display:block;animation:pop .45s ease}
+.envelope-screen{align-content:center;overflow-y:auto}
+@media(max-width:420px){.prequiz{padding:21px 18px}.quiz-question{font-size:18px}.quiz-option{font-size:11px}}
+
 /* Opening envelope intro */
 .envelope-screen{position:fixed;inset:0;z-index:20;background:#f6f1e8;display:grid;place-items:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}
 .envelope-screen:before{content:"";position:absolute;inset:0;opacity:.28;background-image:radial-gradient(#9b9b7c55 .7px,transparent .7px);background-size:13px 13px}
@@ -65,13 +84,27 @@ footer{padding:25px 0 30px;text-align:center;color:#9aa097;font-size:10px}
 <div class="envelope-screen" id="envelopeScreen">
  <div class="envelope-intro">
   <div class="envelope-kicker">A LITTLE SURPRISE FROM LUNCHME</div>
-  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت دعوت">
-   <div class="envelope-back"></div>
-   <div class="envelope-letter"><b>یه خبر خوب! ♡</b><small>این پاکت رو باز کن...</small></div>
-   <div class="envelope-pocket"></div><div class="envelope-flap"></div><div class="envelope-seal">♡</div>
+  <section class="prequiz" id="prequiz" aria-live="polite">
+   <div class="quiz-top"><span id="quiz-count">سؤال ۱ از ۳</span><span class="quiz-dots"><i class="active"></i><i></i><i></i></span></div>
+   <h2 class="quiz-question" id="quiz-question">اول از همه، حالت چطوره؟ 😊</h2>
+   <p class="quiz-sub" id="quiz-sub">قبل از باز کردن پاکت، سه تا سؤال کوچولوی بامزه دارم!</p>
+   <div class="quiz-options" id="quiz-options">
+    <button class="quiz-option" type="button" data-answer="عالی‌ام">عالیم، تو چطوری؟ ✨</button>
+    <button class="quiz-option" type="button" data-answer="یه کم خسته‌ام">یه کم خسته‌ام 😌</button>
+   </div>
+   <button class="quiz-next" id="quiz-next" type="button" disabled>بعدی، بپرس! ←</button>
+   <button class="quiz-skip" id="quiz-skip" type="button">بی‌خیال سؤال‌ها، بریم سراغ پاکت</button>
+   <div class="quiz-feedback" id="quiz-feedback"></div>
+  </section>
+  <div class="envelope-stage" id="envelopeStage">
+   <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="باز کردن پاکت دعوت">
+    <div class="envelope-back"></div>
+    <div class="envelope-letter"><b>یه خبر خوب! ♡</b><small>این پاکت رو باز کن...</small></div>
+    <div class="envelope-pocket"></div><div class="envelope-flap"></div><div class="envelope-seal">♡</div>
+   </div>
+   <div class="envelope-instruction">حالا نوبت سورپرایزه! 💌</div>
+   <div class="envelope-hint">برای باز کردن نامه، روی پاکت بزن</div>
   </div>
-  <div class="envelope-instruction">یه پاکت مخصوص توئه 💌</div>
-  <div class="envelope-hint">برای دیدن سورپرایز، روی پاکت بزن</div>
  </div>
 </div>
 <div class="wrap">
@@ -92,8 +125,37 @@ document.getElementById('accept').addEventListener('click',()=>{const box=docume
 </script><script>
 const envelope=document.getElementById('envelope');
 const envelopeScreen=document.getElementById('envelopeScreen');
+const envelopeStage=document.getElementById('envelopeStage');
+const prequiz=document.getElementById('prequiz');
+const quizQuestion=document.getElementById('quiz-question');
+const quizSub=document.getElementById('quiz-sub');
+const quizOptions=document.getElementById('quiz-options');
+const quizNext=document.getElementById('quiz-next');
+const quizCount=document.getElementById('quiz-count');
+const quizFeedback=document.getElementById('quiz-feedback');
+const quizDots=[...document.querySelectorAll('.quiz-dots i')];
+const questions=[
+ {q:'اول از همه، حالت چطوره؟ 😊',s:'قبل از باز کردن پاکت، سه تا سؤال کوچولوی بامزه دارم!',a:['عالیم، تو چطوری؟ ✨','یه کم خسته‌ام 😌']},
+ {q:'اگه امروز یه سورپرایز کوچولو داشته باشی...',s:'بیشتر کدوم حس رو دوست داری؟',a:['سورپرایزهای خوشمزه! 🍰','چیزای غیرمنتظره! 🎁']},
+ {q:'یه سؤال مهم‌تر: ناهار امروز رو...',s:'نگران انتخابش نباش؛ سلیقه با خودته!',a:['خودم انتخاب می‌کنم 😋','یه چیزی که هوس کردم! 💚']}
+];
+let questionIndex=0,selectedAnswer='';
+function renderQuestion(){
+ const q=questions[questionIndex];selectedAnswer='';
+ quizCount.textContent='سؤال '+(questionIndex+1)+' از ۳';
+ quizQuestion.textContent=q.q;quizSub.textContent=q.s;
+ quizDots.forEach((dot,i)=>dot.classList.toggle('active',i<=questionIndex));
+ quizOptions.innerHTML='';
+ q.a.forEach(answer=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=answer;b.addEventListener('click',()=>{selectedAnswer=answer;quizOptions.querySelectorAll('button').forEach(x=>{x.style.background='';x.style.borderColor='';});b.style.background='#e3edcf';b.style.borderColor='#78966a';quizNext.disabled=false;quizFeedback.textContent='چه جواب خوبی! 💚';});quizOptions.appendChild(b);});
+ quizNext.disabled=true;quizFeedback.textContent='';
+ quizNext.textContent=questionIndex===2?'بریم سراغ سورپرایز! 💌':'بعدی، بپرس! ←';
+}
+function revealEnvelope(){prequiz.style.display='none';envelopeStage.classList.add('ready');envelope.focus();}
+quizNext.addEventListener('click',()=>{if(!selectedAnswer)return;if(questionIndex<2){questionIndex++;renderQuestion();}else{revealEnvelope();}});
+document.getElementById('quiz-skip').addEventListener('click',revealEnvelope);
 function openEnvelope(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');setTimeout(()=>envelopeScreen.classList.add('gone'),1250);setTimeout(()=>envelopeScreen.remove(),2050);}
 envelope.addEventListener('click',openEnvelope);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
+renderQuestion();
 </script>
 </body></html>
