@@ -145,6 +145,9 @@ button{font-family:inherit}
 .decline:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .no-response{display:none;margin-top:13px;padding:13px 15px;border-radius:10px;background:#fff2e9;border:1px solid #f1d8c8;color:#8b573b;text-align:center;font-size:12px;line-height:2}
 .no-response.show{display:block;animation:messageIn .28s ease both}
+@keyframes acceptNudge{0%,100%{transform:translateY(0);box-shadow:0 5px 0 #c66f45}50%{transform:translateY(-3px);box-shadow:0 8px 0 #c66f45,0 0 0 6px #e98d5d20}}
+.accept.gentle-nudge{animation:acceptNudge 1.2s ease-in-out 2}
+@media(prefers-reduced-motion:reduce){.accept.gentle-nudge{animation:none!important}}
 .no-response .response-emoji{font-size:20px;display:block;margin-bottom:3px}
 @media(max-width:520px){.invite-actions{grid-template-columns:1fr auto;gap:8px}.decline{min-width:78px;padding:0 14px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.art-orbit,.art-plate,.art-food,.float-tag,.art-orbit:after,.big-plate,.big-plate span,.logo-mark,.primary:after,.accept:after,.envelope:not(.open){animation:none!important}}
@@ -223,7 +226,7 @@ button{font-family:inherit}
    <p class="invite-detail">نه لازم به قرار گذاشتنه، نه انتخاب از منوی این صفحه؛ فقط ناهار خودت رو سفارش بده و بهم خبر بده تا پرداختش کنم.</p>
    <div class="invite-actions">
     <button class="accept" id="acceptButton" type="button">قبوله! ناهارم با تو ❤️</button>
-    <button class="decline" id="declineButton" type="button">نه 🙈</button>
+    <button class="decline" id="declineButton" type="button">هنوز فکر می‌کنم 🤔</button>
    </div>
    <div class="no-response" id="noResponse" aria-live="polite"><span class="response-emoji" id="responseEmoji">🥺</span><span id="responseText"></span></div>
    <div class="after-note">یه ناهار خوشمزه، مهمون من؛ نوش جانت!</div>
@@ -271,24 +274,56 @@ envelope.addEventListener('click',openEnvelope);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
 $('acceptButton').addEventListener('click',()=>{$('successMessage').classList.add('show');$('acceptButton').textContent='قبول شد! نوش جانت ❤️';$('acceptButton').disabled=true;$('declineButton').disabled=true;$('declineButton').style.opacity='.45';});
 const playfulReplies=[
- ['🥺','نه؟ من حتی قول می‌دم ظرف‌ها رو هم خودم بشورم!'],
- ['🍰','باشه... ولی این کیک خیالی رو حداقل قبول کن!'],
- ['🧑‍🍳','آشپز مخصوص امروز هنوز منتظر جوابته!'],
- ['💚','یه بار دیگه فکر کن؛ این پیشنهاد با عشق پخته شده.'],
- ['🍕','پیتزاها از شنیدن این جواب ناراحت شدن!'],
- ['😄','این دکمه انگار فقط برای شنیدن جواب‌های بامزه ساخته شده!'],
- ['🎁','یه سورپرایز خوشمزه پشت این پیشنهاد قایم شده!'],
- ['☀️','قول می‌دم انتخاب غذا کاملاً با خودت باشه!'],
- ['🐣','من و این دکمه هنوز امیدمون رو از دست ندادیم!'],
- ['🍓','حتی توت‌فرنگی هم می‌گه یه فرصت دیگه بده!']
+ ['🥺','یه ناهار مهمون من، یه لبخند از تو؛ معامله‌ی قشنگیه، نه؟'],
+ ['🍰','قول می‌دم انتخاب دسر هم کاملاً با خودت باشه!'],
+ ['🧑‍🍳','آشپزخونه آماده‌ست؛ فقط مونده تو غذای دلخواهت رو انتخاب کنی!'],
+ ['💚','این پیشنهاد با کلی ذوق آماده شده؛ هر وقت خواستی قبولش کن.'],
+ ['🍕','پیتزاها می‌گن شاید امروز روز خوش‌شانسی تو باشه!'],
+ ['😄','فکر کنم دکمه قبول داره از دور برات دست تکون می‌ده!'],
+ ['🎁','یه هدیه کوچولوی خوشمزه منتظرته؛ بدون هیچ انتخاب اجباری!'],
+ ['☀️','تو فقط غذای موردعلاقه‌ات رو سفارش بده؛ حسابش با من.'],
+ ['🐣','یه فرصت کوچولو به این پیشنهاد خوشمزه می‌دی؟'],
+ ['🍓','توت‌فرنگی‌ها هم با این دعوت موافقن!'],
+ ['🍟','سیب‌زمینی سرخ‌کرده می‌گه: من جایزه‌ی قبول کردن نیستم، ولی خوشمزه‌ام!'],
+ ['🥑','انتخاب با توئه؛ من فقط می‌خوام ناهارت مهمون من باشه.'],
+ ['🍜','یه کاسه غذای خوشمزه می‌تونه روزتو بسازه!'],
+ ['🧁','این دعوت‌نامه با خامه و کمی محبت تزئین شده.'],
+ ['🍉','هوا گرمه یا سرده، ناهار مهمون من همیشه می‌چسبه!'],
+ ['🥨','اگه هنوز دودلی، اشکالی نداره؛ عجله‌ای نیست.'],
+ ['🍔','همبرگرها صف کشیدن تا شاید انتخابشون کنی! البته هر غذایی دوست داری.'],
+ ['🍝','یه ناهار خوشمزه، بدون دردسر پرداخت؛ چطوره؟'],
+ ['🫶','من پیشنهاد رو دادم، انتخاب کاملاً دست خودته.'],
+ ['🍪','این یکی رو به حساب یه دعوت دوستانه و خوشمزه بذار.'],
+ ['🥤','نوشیدنی کنار غذا هم با من؛ البته اگه خودت خواستی!'],
+ ['🌮','شاید وقتشه به شکمت یه خبر خوب بدی!'],
+ ['🍱','هرچی هوس کردی، همون؛ من فقط مهمونت می‌کنم.'],
+ ['🍩','یه دونات خیالی هم برای شیرین شدن تصمیم‌گیری!'],
+ ['✨','اگه این پیشنهاد به دلت نشست، دکمه قبول منتظرته.'],
+ ['🍲','فقط تصور کن ناهار دلخواهت رسیده و لازم نیست نگران حسابش باشی.'],
+ ['💌','این پاکت فقط برای خوشحال کردنت بود؛ جوابش هرچی باشه محترمه.'],
+ ['🥗','غذای سبک؟ غذای مفصل؟ هر انتخابی بکنی، مهمون منی.'],
+ ['🍮','شاید یه «قبوله» کوچولو، شروع یه ناهار خوشمزه باشه!'],
+ ['🌿','هر وقت آماده بودی، دعوت من سر جاشه.'],
+ ['🧡','اگه دوست داری قبول کن؛ اگه نه هم کاملاً قابل احترامه.'],
+ ['🍓','یه ناهار مهمون من می‌تونه برنامه‌ی خوشمزه‌ی امروزت باشه!'],
+ ['🥐','فقط یه کلیک تا گفتن «باشه، ناهارم با تو» فاصله داری؛ البته فقط اگه بخوای.'],
+ ['🎈','این همه پیام برای اینه که لبخند بیاد روی لبت؛ تصمیم با خودته!'],
+ ['🍕','آخرین پیشنهاد سرآشپز: غذای دلخواهت، مهمون من!']
 ];
-let lastReply=-1;
+let lastReply=-1,declineClicks=0;
 $('declineButton').addEventListener('click',()=>{
+ declineClicks++;
  let next;do{next=Math.floor(Math.random()*playfulReplies.length)}while(next===lastReply);
  lastReply=next;
  $('responseEmoji').textContent=playfulReplies[next][0];
- $('responseText').textContent=playfulReplies[next][1];
+ let message=playfulReplies[next][1];
+ if(declineClicks===3)message+=' 😉 (راستی، دکمه قبول همون کنارته.)';
+ if(declineClicks===6)message+=' 💚 (هر وقت دلت خواست می‌تونی دعوت رو قبول کنی.)';
+ if(declineClicks===10)message+=' ✨ (قول می‌دم انتخاب غذا و زمانش با خودت باشه.)';
+ $('responseText').textContent=message;
  const box=$('noResponse');box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
+ const accept=$('acceptButton');
+ if(declineClicks>=3&&!accept.disabled){accept.classList.remove('gentle-nudge');void accept.offsetWidth;accept.classList.add('gentle-nudge');}
 });
 renderQuestion();
 </script>
