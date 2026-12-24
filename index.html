@@ -165,6 +165,162 @@ button{font-family:inherit}
 @media(max-width:850px){.quiz-layout{grid-template-columns:1fr;gap:12px}.food-art{height:235px;order:-1}.art-orbit{width:220px;height:220px}.art-orbit:before{inset:15px}.art-orbit:after{inset:30px}.art-plate{width:165px;height:165px}.art-plate:before{inset:23px}.art-food{font-size:65px}.tag-one{top:5px;right:10%}.tag-two{bottom:5px;left:9%}.intro-copy{max-width:600px}.quiz-card{max-width:650px;width:100%;margin:0 auto}.intro-title{font-size:40px;margin:8px 0}.invite-shell{grid-template-columns:1fr}.invite-visual{min-height:340px}.big-plate{width:180px;height:180px}.big-plate span{font-size:68px}.big-plate:after{inset:25px}.visual-caption strong{font-size:22px}.invite-copy{padding:32px}}
 @media(max-width:520px){.shell{width:min(100% - 28px,1120px)}.topbar{height:72px}.logo{font-size:20px}.logo-mark{width:34px;height:34px}.top-note{font-size:9px;padding:8px 10px}.screen{min-height:calc(100vh - 115px);padding:28px 0}.food-art{height:205px}.intro-title{font-size:34px}.intro-copy{font-size:12px}.quiz-card{padding:23px 19px;border-radius:18px}.question-title{font-size:22px}.options{gap:8px}.option{min-height:62px;padding:9px;font-size:11px}.option .emoji{font-size:18px}.invite-visual{min-height:290px;padding:25px}.invite-copy{padding:27px 22px}.invite-title{font-size:39px}.invite-shell{border-radius:18px}.envelope{height:195px}.envelope.open .env-letter{transform:translateY(-105px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* LUNCHME — complete visual refresh */
+:root{--night:#f5f1eb;--night2:#25243a;--green:#6454d8;--mint:#e8e4ff;--cream:#fffdf9;--paper:#fff;--orange:#ff795e;--muted:#77758a;--ink:#25243a;--line:#e9e4dc}
+html{background:#f5f1eb}
+body{background:#f5f1eb;color:#25243a}
+.bg-glow:before{width:680px;height:680px;top:-320px;right:-180px;background:radial-gradient(circle,#d8d0ff 0,transparent 68%);opacity:.65}
+.bg-glow:after{width:600px;height:600px;bottom:-360px;left:-180px;background:radial-gradient(circle,#ffd9ca 0,transparent 70%);opacity:.7}
+.shell{width:min(1180px,calc(100% - 56px))}
+.topbar{height:94px;border:0}
+.logo{gap:13px;font-size:25px;letter-spacing:-1.3px}
+.logo-mark{width:44px;height:44px;border-radius:15px;background:#6454d8;color:#fff;box-shadow:0 9px 22px #6454d833;transform:rotate(-7deg)}
+.logo span{color:#6454d8}
+.logo small{color:#9792a8;font-size:8px;letter-spacing:2.6px}
+.top-note{border:1px solid #e6e0d8;background:#fffdf9;color:#777287;padding:10px 17px;border-radius:999px;box-shadow:0 5px 20px #332b1608}
+.top-note b{color:#ff795e}
+.screen{min-height:calc(100vh - 145px);padding:36px 0 52px}
+.screen.active{animation:screenIn .5s cubic-bezier(.2,.8,.2,1) both}
+.quiz-layout{grid-template-columns:1fr 1fr;gap:clamp(35px,6vw,90px)}
+.eyebrow{color:#6454d8;font-size:10px;letter-spacing:1.5px}
+.eyebrow:before{width:30px;background:#ff795e;height:2px}
+.intro-title{font-size:clamp(38px,5.4vw,66px);line-height:1.42;letter-spacing:-2.7px;margin:20px 0 16px;color:#25243a}
+.intro-title span{color:#6454d8}
+.intro-copy{color:#77758a;font-size:14px;line-height:2.5;max-width:410px}
+.food-art{height:360px;margin-top:8px}
+.art-orbit{width:315px;height:315px;border:1px dashed #c9c1ef}
+.art-orbit:before,.art-orbit:after{border-color:#d9d3ee}
+.art-plate{width:230px;height:230px;background:linear-gradient(145deg,#fff,#eeeaff);box-shadow:0 24px 70px #6555a51c,inset 0 0 0 11px #fff,inset 0 0 0 15px #e0daf5}
+.art-plate:before{border-color:#d8d0ef;inset:30px}
+.art-food{font-size:94px}
+.float-tag{background:#fffdf9;border:1px solid #eee8df;border-radius:15px;color:#777287;box-shadow:0 14px 35px #29223c12;padding:12px 16px}
+.float-tag strong{color:#6454d8}
+.tag-one{top:45px;right:0}.tag-two{bottom:42px;left:0}
+.quiz-card{background:#fffdf9;border:1px solid #eee8df;color:#25243a;border-radius:28px;padding:clamp(27px,4vw,46px);box-shadow:0 24px 75px #332b160d}
+.quiz-card:after{width:220px;height:220px;background:#f0edff;left:-125px;bottom:-130px;opacity:.8}
+.quiz-label{color:#8c879b;font-size:9px;letter-spacing:1.4px}
+.progress-count{color:#6454d8}
+.progress{height:6px;background:#efedf3;margin:17px 0 32px}
+.progress span{background:linear-gradient(90deg,#6454d8,#a79af5)}
+.question-number{color:#ff795e;font-size:11px}
+.question-title{font-size:clamp(23px,3vw,31px);line-height:1.75;color:#25243a}
+.question-sub{color:#858195;font-size:12px;line-height:2.1}
+.options{gap:12px}
+.option{background:#fff;border:1px solid #e9e5ed;color:#39364c;border-radius:15px;min-height:72px;padding:14px;font-size:12px;box-shadow:0 3px 12px #29223c05}
+.option:hover{border-color:#a99ef0;background:#faf9ff;transform:translateY(-3px);box-shadow:0 9px 20px #6454d815}
+.option.selected{border-color:#7667df;background:#f1efff;box-shadow:inset 0 0 0 1px #7667df,0 8px 18px #6454d815}
+.option .emoji{font-size:23px}
+.primary{background:#6454d8;border-radius:14px;padding:17px;color:#fff;box-shadow:0 7px 0 #493cae,0 12px 24px #6454d829}
+.primary:hover:not(:disabled){background:#5546c7;transform:translateY(-2px);box-shadow:0 9px 0 #493cae,0 15px 26px #6454d829}
+.primary:disabled{background:#b8b2d8;box-shadow:0 5px 0 #9c96bd;opacity:.7}
+.skip{color:#8e899d;font-size:11px;margin-top:17px}
+.skip:hover{color:#6454d8}
+.quiz-feedback{color:#6454d8}
+#envelopeScreen{justify-content:center}
+.envelope-wrap{max-width:700px;padding:42px 25px 48px;background:#fffdf9;border:1px solid #eee8df;border-radius:32px;box-shadow:0 25px 80px #332b160d}
+.envelope-wrap .eyebrow{justify-content:center}
+.envelope-title{font-size:clamp(32px,5vw,48px);color:#25243a;letter-spacing:-1.5px}
+.envelope-sub{color:#858195}
+.envelope{width:min(370px,78vw);height:235px;filter:drop-shadow(0 24px 25px #6454d82a)}
+.env-back{background:#6454d8;border-radius:16px}
+.env-letter{background:#fff;border:1px solid #eee8df;border-radius:12px;color:#25243a}
+.env-letter b{font-size:26px;color:#6454d8}
+.env-letter small{color:#9691a4}
+.env-pocket{background:#8275e6;border-radius:0 0 16px 16px}
+.env-flap{background:#a69cf0}
+.env-seal{background:#ff795e;border:4px solid #ffd1c6;box-shadow:0 6px 18px #d95d4533}
+.tap-hint{color:#6454d8}
+.tap-hint small{color:#9691a4}
+.invite-screen{align-items:center}
+.invite-shell{background:#fffdf9;border:1px solid #eee8df;border-radius:30px;grid-template-columns:.92fr 1.08fr;min-height:610px;box-shadow:0 28px 85px #332b160e}
+.invite-visual{background:radial-gradient(circle at 70% 22%,#897bf0 0,transparent 35%),linear-gradient(150deg,#39305f,#211e39 75%);padding:42px;border-radius:0;isolation:isolate}
+.invite-visual:before{width:520px;height:520px;border:1px solid #ffffff20;left:-200px;top:50px}
+.invite-visual:after{width:390px;height:390px;border:1px solid #ffffff20;left:-135px;top:115px}
+.visual-label{color:#d7d1ff;letter-spacing:2.2px}
+.big-plate{width:250px;height:250px;background:linear-gradient(145deg,#fff,#efebff);box-shadow:0 25px 65px #100d273d,inset 0 0 0 12px #fff,inset 0 0 0 16px #e5e0f6}
+.big-plate:after{border-color:#d8d0ef;inset:32px}
+.big-plate span{font-size:92px}
+.visual-caption strong{font-size:29px;line-height:1.65}
+.visual-caption small{color:#c4bff0;letter-spacing:1.3px}
+.invite-copy{padding:clamp(30px,5vw,58px)}
+.ticket-meta{color:#9792a5;font-size:9px;letter-spacing:1.2px}
+.stamp{border-color:#ffad98;color:#f0785d;background:#fff7f3}
+.invite-title{font-size:clamp(39px,4.8vw,59px);line-height:1.4;color:#25243a;letter-spacing:-2px;margin:22px 0 16px}
+.invite-title span{color:#6454d8}
+.invite-title span:after{background:#e5e0ff;height:10px;bottom:2px}
+.invite-lead{font-size:13px;color:#77758a;line-height:2.5}
+.invite-highlight{background:#f1efff;border-right:3px solid #7566df;color:#5145a3;border-radius:10px;margin:22px 0;padding:16px 18px;line-height:2.2}
+.invite-detail{color:#8c879b;font-size:11px;line-height:2.4}
+.invite-actions{margin-top:27px;gap:12px}
+.accept{background:#ff795e;box-shadow:0 6px 0 #dc5d45,0 12px 22px #ff795e2b;border-radius:14px;padding:18px 14px}
+.accept:hover{background:#f36d53;box-shadow:0 8px 0 #dc5d45,0 15px 26px #ff795e35}
+.accept:disabled{background:#6eae8a;box-shadow:0 5px 0 #50896a}
+.decline{background:#fff;border:1px solid #e8e3eb;color:#8b8798;border-radius:14px;min-width:105px;padding:0 18px}
+.decline:hover{background:#faf8ff;border-color:#c8c0ef;color:#6454d8}
+.decline-return{color:#8c879b}
+.no-response{background:#fff5f1;border:1px solid #ffded4;color:#995c4d;border-radius:13px}
+.after-note{color:#a29dae}
+.success{background:#eff8f1;border:1px solid #d5eadb;color:#386b4a;border-radius:14px}
+.footer{color:#a29dae;padding:20px 0 28px;letter-spacing:.5px}
+@keyframes plateBreathe{0%,100%{box-shadow:0 24px 70px #6555a51c,inset 0 0 0 11px #fff,inset 0 0 0 15px #e0daf5}50%{box-shadow:0 32px 85px #6555a526,inset 0 0 0 11px #fff,inset 0 0 0 15px #e0daf5}}
+@media(max-width:850px){
+ .shell{width:min(100% - 36px,720px)}
+ .quiz-layout{grid-template-columns:1fr;gap:14px}
+ .intro{display:grid;grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "copy" "art"}
+ .intro .eyebrow{grid-area:eyebrow}
+ .intro-title{grid-area:title;margin:10px 0}
+ .intro-copy{grid-area:copy;max-width:620px}
+ .food-art{grid-area:art;height:220px;margin:0}
+ .art-orbit{width:205px;height:205px}
+ .art-orbit:before{inset:13px}.art-orbit:after{inset:27px}
+ .art-plate{width:155px;height:155px}
+ .art-plate:before{inset:20px}.art-food{font-size:62px}
+ .tag-one{top:4px;right:8%}.tag-two{bottom:2px;left:7%}
+ .quiz-card{max-width:680px;margin:0 auto;width:100%}
+ .invite-shell{grid-template-columns:1fr}
+ .invite-visual{min-height:335px}
+ .big-plate{width:190px;height:190px}
+ .big-plate span{font-size:70px}
+ .big-plate:after{inset:24px}
+ .visual-caption strong{font-size:24px}
+}
+@media(max-width:520px){
+ .shell{width:calc(100% - 28px)}
+ .topbar{height:76px}
+ .logo{font-size:21px}.logo-mark{width:38px;height:38px}
+ .top-note{font-size:9px;padding:8px 11px}
+ .screen{min-height:calc(100vh - 112px);padding:22px 0 32px}
+ .intro-title{font-size:36px;line-height:1.5}
+ .intro-copy{font-size:12px;line-height:2.3}
+ .food-art{height:190px}
+ .quiz-card{padding:24px 19px;border-radius:22px}
+ .progress{margin:15px 0 25px}
+ .question-title{font-size:22px}
+ .options{grid-template-columns:1fr;gap:9px}
+ .option{min-height:58px;padding:10px 13px}
+ .primary{padding:15px}
+ #envelopeScreen{padding:18px 0}
+ .envelope-wrap{padding:36px 14px 40px;border-radius:24px}
+ .envelope-title{font-size:31px}
+ .envelope-sub{font-size:12px;margin-bottom:32px}
+ .envelope{height:190px}
+ .env-letter b{font-size:22px}
+ .invite-shell{border-radius:23px}
+ .invite-visual{min-height:275px;padding:25px}
+ .big-plate{width:165px;height:165px}
+ .big-plate span{font-size:62px}
+ .visual-caption strong{font-size:21px}
+ .invite-copy{padding:28px 22px}
+ .invite-title{font-size:40px}
+ .invite-actions{grid-template-columns:1fr;gap:11px}
+ .invite-actions .accept{min-height:56px}
+ .decline{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+ .art-orbit,.art-plate,.art-food,.float-tag,.art-orbit:after,.big-plate,.big-plate span,.logo-mark,.primary:after,.accept:after,.envelope:not(.open){animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -233,10 +389,6 @@ button{font-family:inherit}
    <p class="invite-lead">امروز می‌خوام ناهارت رو مهمونت کنم. هر چیزی که خودت دوست داری سفارش بده؛ انتخابش کاملاً با خودته.</p>
    <div class="invite-highlight">تو فقط سفارش بده، هزینه‌ش رو من حساب می‌کنم. همین‌قدر ساده! 🌿</div>
    <p class="invite-detail">نه لازم به قرار گذاشتنه، نه انتخاب از منوی این صفحه؛ فقط ناهار خودت رو سفارش بده و بهم خبر بده تا پرداختش کنم.</p>
-   <div class="food-recommendation" id="foodRecommendation" aria-live="polite">
-    <span class="food-emoji" id="recommendationEmoji">🍽️</span>
-    <div><strong>یه پیشنهاد خوشمزه برای تو</strong><p id="recommendationText">با توجه به سلیقه‌ات، یه غذای خوشمزه انتخاب می‌کنیم؛ البته انتخاب نهایی کاملاً با خودته.</p></div>
-   </div>
    <div class="invite-actions">
     <button class="accept" id="acceptButton" type="button">قبوله! ناهارم با تو ❤️</button>
     <button class="decline" id="declineButton" type="button">هنوز فکر می‌کنم 🤔</button>
@@ -258,7 +410,6 @@ const questions=[
  {title:'الان چقدر گرسنه‌ای؟',sub:'آخرین سؤال! ببینیم وقت یه ناهار مفصل رسیده یا نه 😄',answers:[['🍽️','خیلی گرسنه‌ام!'],['🍓','یه چیز سبک هم کافیه']]}
 ];
 let current=0,chosen=-1;
-const selectedAnswers=[null,null,null];
 const $=id=>document.getElementById(id);
 const persianDigits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 function renderQuestion(){
@@ -281,34 +432,9 @@ function renderQuestion(){
 }
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 function revealEnvelope(){showScreen('envelopeScreen');}
-$('nextQuestion').addEventListener('click',()=>{if(chosen<0)return;selectedAnswers[current]=chosen;if(current<2){current++;renderQuestion();}else revealEnvelope();});
-$('skipQuiz').addEventListener('click',()=>{selectedAnswers.fill(null);revealEnvelope();});
-function updateFoodRecommendation(){
- const [meal,flavour,hunger]=selectedAnswers;
- const el=$('recommendationText'),emoji=$('recommendationEmoji');
- let item;
- if(meal===null||flavour===null||hunger===null){
-  item=['🍽️','پیشنهاد ویژه امروز: یه غذای خونگی خوش‌عطر یا مرغ گریل‌شده با دورچین تازه؛ هر چیزی که خودت هوس کردی!'];
- } else if(meal===0&&flavour===0&&hunger===0){
-  item=['🍗','جوجه یا کباب تند و پرادویه با برنج؛ یه ناهار حسابی و جانانه!'];
- } else if(meal===0&&flavour===1&&hunger===0){
-  item=['🍝','پاستای مرغ با سس خامه‌ای؛ گرم، سیرکننده و خوش‌طعم.'];
- } else if(meal===1&&flavour===0&&hunger===1){
-  item=['🥗','سالاد مرغ گریل‌شده با سس کمی تند؛ سبک و پر از طعم.'];
- } else if(meal===1&&flavour===1&&hunger===1){
-  item=['🥙','ساندویچ مرغ گریل‌شده با سس ملایم و سبزیجات تازه.'];
- } else if(meal===0&&flavour===0){
-  item=['🌮','یه غذای گرم مثل تاکو یا مرغ تند با برنج؛ حسابی خوش‌ادویه!'];
- } else if(meal===0){
-  item=['🍲','خوراک مرغ خامه‌ای یا پاستای ملایم؛ گرم و دلچسب.'];
- } else if(flavour===0){
-  item=['🌶️','رپ مرغ با سس تند و سبزیجات؛ سبک‌تر اما خوش‌هیجان.'];
- } else {
-  item=['🥪','ساندویچ مرغ و پنیر گریل‌شده یا سالاد با سس ملایم.'];
- }
- emoji.textContent=item[0];el.textContent=item[1];
-}
-function revealEnvelope(){updateFoodRecommendation();showScreen('envelopeScreen');}
+$('nextQuestion').addEventListener('click',()=>{if(chosen<0)return;if(current<2){current++;renderQuestion();}else revealEnvelope();});
+$('skipQuiz').addEventListener('click',revealEnvelope);
+function revealEnvelope(){showScreen('envelopeScreen');}
 const envelope=$('envelope');
 function openEnvelope(){if(envelope.classList.contains('open'))return;envelope.classList.add('open');setTimeout(()=>showScreen('inviteScreen'),1350);}
 envelope.addEventListener('click',openEnvelope);
